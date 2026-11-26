@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Kampus Care</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+    <h1>🏫 Lapor Fasilitas Kampus</h1>
+    <p class="sub">
+        Temukan fasilitas rusak? Laporkan dengan foto, lokasi, dan jenis kerusakan.
+    </p>
+
+    <div class="tabs">
+        <button id="t1" class="on">Buat Laporan</button>
+        <button id="t2">Daftar Laporan</button>
+    </div>
+
+    <!-- FORM LAPORAN -->
+    <div id="v1">
+        <div class="card">
+
+            <label for="nama">Nama pelapor</label>
+            <input id="nama" placeholder="Nama / NIM" autocomplete="name">
+
+            <div class="row">
+                <div>
+                    <label for="gedung">Gedung</label>
+                    <select id="gedung"></select>
+                </div>
+
+                <div>
+                    <label for="lokasi">Lokasi / ruangan</label>
+                    <input id="lokasi" placeholder="mis. Lantai 2, Ruang 204">
+                </div>
+            </div>
+
+            <label for="jenis">Jenis kerusakan</label>
+            <select id="jenis"></select>
+
+            <label for="urgensi">Tingkat urgensi</label>
+            <select id="urgensi">
+                <option>Rendah</option>
+                <option selected>Sedang</option>
+                <option>Tinggi (membahayakan)</option>
+            </select>
+
+            <label for="desk">Deskripsi</label>
+            <textarea id="desk" placeholder="Jelaskan kondisi kerusakan..."></textarea>
+
+            <label>Foto kerusakan</label>
+            <div class="photo" id="drop">
+                <div id="prev">📷 Ketuk untuk ambil / pilih foto</div>
+            </div>
+
+            <input id="file" type="file" accept="image/*" hidden>
+
+            <button class="btn" id="kirim">Kirim Laporan</button>
+
+        </div>
+    </div>
+
+    <!-- DAFTAR LAPORAN -->
+    <div id="v2" hidden>
+
+        <div class="stats">
+            <div class="stat">
+                <b id="sB">0</b>
+                <span>Baru</span>
+            </div>
+
+            <div class="stat">
+                <b id="sP">0</b>
+                <span>Diproses</span>
+            </div>
+
+            <div class="stat">
+                <b id="sS">0</b>
+                <span>Selesai</span>
+            </div>
+        </div>
+
+        <div class="filter">
+            <select id="fs">
+                <option value="">Semua status</option>
+                <option>Baru</option>
+                <option>Diproses</option>
+                <option>Selesai</option>
+            </select>
+
+            <select id="fg"></select>
+        </div>
+
+        <div id="list"></div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
